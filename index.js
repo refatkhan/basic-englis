@@ -1,0 +1,80 @@
+document
+  .getElementById("checkpass")
+  .addEventListener("click", function (event) {
+    event.preventDefault();
+    const userPass = document.getElementById("passValue").value;
+    if (parseInt(userPass) === 123456) {
+      alert("ok");
+    } else {
+      alert("Wrong Password!");
+    }
+  });
+
+function loadLessonButton() {
+  fetch("https://openapi.programming-hero.com/api/levels/all")
+    .then((res) => res.json())
+    .then((data) => lessonButton(data.data));
+}
+
+function lessonButton(levels) {
+  const lessonbtn = document.getElementById("lesson-btn");
+  lessonbtn.innerHTML = " ";
+  levels.forEach((element) => {
+    const lessonDiv = document.createElement("button");
+    lessonDiv.innerHTML = `<button  class="text-[#422AD5] border border-[#422AD5] px-4 py-3 hover:bg-[#422AD5] hover:text-white"><i class="fa-solid fa-book-open"></i> Lesson - ${element.level_no}
+            </button>
+            `;
+
+    lessonDiv.firstElementChild.addEventListener("click", () => {
+      fetchLesson(element.level_no);
+    });
+    lessonbtn.appendChild(lessonDiv);
+  });
+}
+
+function fetchLesson(level_no) {
+    const hideButton = document.getElementById('hideButton')
+  fetch(`https://openapi.programming-hero.com/api/level/${level_no}`)
+    .then((res) => res.json())
+    .then((data) =>{
+        hideButton.classList.add('hidden')
+        displayLesson(data.data)
+    }) 
+}
+function displayLesson(words) {
+  const detailsDiv = document.getElementById("lesson-details");
+  detailsDiv.innerHTML = " "; 
+  words.forEach((wordItem) => {
+    const wordDiv = document.createElement("div");
+    wordDiv.innerHTML = `
+             <div
+              class="bg-white w-[526px] h-full p-6 space-y-5 mx-4 my-6 border-white rounded-md inline-block"
+            >
+              <h3 class="text-3xl font-bold">${wordItem.word}</h3>
+              <p class="text-xl font-medium">Meaning/Pronunciation</p>
+              <p class="hind-siliguri font-semibold text-3xl">
+                ${wordItem.meaning ? wordItem.meaning : ""} /
+                ${wordItem.pronunciation ? wordItem.pronunciation : ""}
+              </p>
+              <div class="flex justify-evenly">
+                <i class="fa-solid fa-circle-info"></i>
+                <i
+                  class="fa-solid fa-volume-high"
+                  onclick="speakWord('${
+                  wordItem.word
+                }')"
+                ></i>
+              </div>
+            </div>
+        `;
+
+    detailsDiv.appendChild(wordDiv);
+  });
+}
+
+// Function to enable pronunciation using text-to-speech
+function speakWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  speechSynthesis.speak(utterance);
+}
+loadLessonButton();

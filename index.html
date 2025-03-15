@@ -18,6 +18,200 @@
       href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
       rel="stylesheet"
     />
+    <!--FONT_AWESOME_ICONS-->
+    <script
+      src="https://kit.fontawesome.com/bdeac3f621.js"
+      crossorigin="anonymous"
+    ></script>
+    <!-- Custom CSS -->
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .poppins-regular {
+        font-family: "Poppins", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+      .hind-siliguri {
+        font-family: "Hind Siliguri", sans-serif;
+        font-style: normal;
+      }
+    </style>
   </head>
-  <body></body>
+  <body class="poppins-regular">
+    <!-- NAVBAR -->
+    <header class="border-[#C6BDBD] bg-slate-200 py-7">
+      <nav
+        id="navber"
+        class="flex flex-col lg:flex-row justify-between content-center align-center w-11/12 mx-auto"
+      >
+        <div class="">
+          <p class="flex justify-center content-center items-center">
+            ENGLISH <img src="./assets/logo.png" alt="" /> জানালা
+          </p>
+        </div>
+        <div class="flex gap-4 items-center content-center justify-center">
+          <a
+            href="#faq"
+            class="py-3 px-5 border border-[#422AD5] rounded-md text-[#422AD5] font-semibold text-lg hover:bg-[#3D26C7] hover:text-white"
+          >
+            <i class="fa-solid fa-circle-question"></i> FAQ
+          </a>
+          <a
+            href="#learn"
+            class="py-3 px-5 border border-[#422AD5] rounded-md text-[#422AD5] font-semibold text-lg hover:bg-[#3D26C7] hover:text-white"
+          >
+            <i class="fa-solid fa-book-open"></i> Learn
+          </a>
+          <p
+            class="py-3 px-5 border border-[#422AD5] rounded-md text-[#422AD5] font-semibold text-lg hover:bg-[#3D26C7] hover:text-white"
+          >
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out
+          </p>
+        </div>
+      </nav>
+    </header>
+    <!-- Hero Section -->
+    <main class="w-11/12 mx-auto space-y-40">
+      <section>
+        <div
+          class="flex justify-between items-center flex-col-reverse lg:flex-row"
+        >
+          <div class="hero-content flex flex-col items-start space-y-4">
+            <h1 class="font-bold text-4xl">
+              <span class="text-[#00BCFF]">English</span> is Easy!!
+            </h1>
+            <p class="hind-siliguri font-medium text-2xl">
+              আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা
+              <br />আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে
+              নিয়ে যাবে অন্য একটি Level এ
+            </p>
+            <fieldset class="fieldset rounded-box">
+              <input type="email" class="input" placeholder="test" />
+              <input
+                id="passValue"
+                type="password"
+                class="input"
+                placeholder="123456"
+              />
+              <button id="checkpass" class="btn bg-[#3D26C7] text-white mt-4">
+                Get Started
+              </button>
+            </fieldset>
+          </div>
+          <div class="hero-image">
+            <img src="./assets/hero-student.png" alt="" />
+          </div>
+        </div>
+      </section>
+      <!--Learn Vocabularies-->
+      <section id="learn">
+        <div class="vocabularies text-center space-y-5">
+          <h2 class="font-bold text-3xl">
+            <span class="text-[#00BCFF]">Let's</span> Learn Vocabularies
+          </h2>
+          <div
+            id="lesson-btn"
+            class="flex items-center text-center justify-center gap-4"
+          ></div>
+          <div
+            id="lesson-details"
+            class="grid grid-cols-3 gap-4 content-center items-center overflow-x-hidden bg-[#F8F8F8] rounded-md"
+          >
+         
+          </div>
+          <div id="hideButton" class="bg-[#F8F8F8] py-16">
+            <p>আপনি এখনো কোন Lesson Select করেন ন</p>
+            <h3>একটি Lesson Select করুন।</h3>
+          </div>
+
+          <div>
+            <img src="./assets/alert-error.png" alt="">
+            <p>এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
+            <h2 class="hind-siliguri font-medium">নেক্সট Lesson এ যান</h2>
+          </div>
+        </div>
+      </section>
+      <section id="faq">
+        <h2 class="font-bold text-3xl text-center mb-16">
+          <span class="text-[#00BCFF]">Frequently</span> Asked Questions
+        </h2>
+        <div class="collapse collapse-plus bg-base-100 border border-base-300">
+          <input type="radio" name="my-accordion-3" checked="checked" />
+          <div class="collapse-title font-semibold">
+            How can I start learning English on this website?
+          </div>
+          <div class="collapse-content text-sm">
+            Click the "Sign Up" button in the top right corner and follow the
+            registration process.
+          </div>
+        </div>
+        <div class="collapse collapse-plus bg-base-100 border border-base-300">
+          <input type="radio" name="my-accordion-3" />
+          <div class="collapse-title font-semibold">
+            Is this website free to use?
+          </div>
+          <div class="collapse-content text-sm">
+            Click on "Forgot Password" on the login page and follow the
+            instructions sent to your email.
+          </div>
+        </div>
+        <div class="collapse collapse-plus bg-base-100 border border-base-300">
+          <input type="radio" name="my-accordion-3" />
+          <div class="collapse-title font-semibold">
+            3. Do I need to create an account?
+          </div>
+          <div class="collapse-content text-sm">
+            Go to "My Account" settings and select "Edit Profile" to make
+            changes.
+          </div>
+        </div>
+        <div class="collapse collapse-plus bg-base-100 border border-base-300">
+          <input type="radio" name="my-accordion-3" />
+          <div class="collapse-title font-semibold">
+            4. How can I build my English vocabulary?
+          </div>
+          <div class="collapse-content text-sm">
+            Go to "My Account" settings and select "Edit Profile" to make
+            changes.
+          </div>
+        </div>
+        <div class="collapse collapse-plus bg-base-100 border border-base-300">
+          <input type="radio" name="my-accordion-3" />
+          <div class="collapse-title font-semibold">
+            5. Do you offer certificates for completed courses?
+          </div>
+          <div class="collapse-content text-sm">
+            Go to "My Account" settings and select "Edit Profile" to make
+            changes.
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="border-t-2 border-[#FFEBEB] mt-20">
+      <div
+        class="footer-content w-11/12 mx-auto flex justify-between items-center py-14"
+      >
+        <div>
+          <p class="flex items-center">
+            ENGLISH <img src="./assets/logo.png" alt="" /> জানালা
+          </p>
+          <p>ইংরেজি শিখুন সহজে</p>
+          <p>Providing ED-Tech Applications since 2025</p>
+        </div>
+        <div>
+          <p>Follow us</p>
+          <a class="gap-3 flex">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-youtube"></i>
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./index.js"></script>
+  </body>
 </html>
