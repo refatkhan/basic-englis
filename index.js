@@ -1,10 +1,15 @@
+const hideNav = document.getElementById("navber");
+const heroHide = document.getElementById("hideHero");
 document
   .getElementById("checkpass")
   .addEventListener("click", function (event) {
     event.preventDefault();
     const userPass = document.getElementById("passValue").value;
-    if (parseInt(userPass) === 123456) {
+    const username = document.getElementById("userName").value;
+    if (parseInt(userPass) === 123456 && username === "test") {
       alert("ok");
+      hideNav.classList.remove("hidden");
+      heroHide.classList.add("hidden");
     } else {
       alert("Wrong Password!");
     }
@@ -33,17 +38,28 @@ function lessonButton(levels) {
 }
 
 function fetchLesson(level_no) {
-    const hideButton = document.getElementById('hideButton')
+  const hideButton = document.getElementById("hideButton");
   fetch(`https://openapi.programming-hero.com/api/level/${level_no}`)
     .then((res) => res.json())
-    .then((data) =>{
-        hideButton.classList.add('hidden')
-        displayLesson(data.data)
-    }) 
+    .then((data) => {
+      hideButton.classList.add("hidden");
+      displayLesson(data.data);
+    });
 }
 function displayLesson(words) {
   const detailsDiv = document.getElementById("lesson-details");
-  detailsDiv.innerHTML = " "; 
+  detailsDiv.innerHTML = " ";
+  if (words.length === 0) {
+    const emptyLesson = document.createElement("div");
+    emptyLesson.innerHTML = `
+     <div class=" bg-[#F8F8F8] space-y-4 py-6 flex flex-col justify-center items-center text-center">
+            <img class=" w-20 mx-auto" src="./assets/alert-error.png" alt="">
+            <p class=" text-[#79716B] hind-silliguri text-sm">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
+            <h2 class="hind-siliguri font-medium text-4xl">নেক্সট Lesson এ যান</h2>
+          </div>
+    `;
+    detailsDiv.appendChild(emptyLesson);
+  }
   words.forEach((wordItem) => {
     const wordDiv = document.createElement("div");
     wordDiv.innerHTML = `
@@ -53,16 +69,15 @@ function displayLesson(words) {
               <h3 class="text-3xl font-bold">${wordItem.word}</h3>
               <p class="text-xl font-medium">Meaning/Pronunciation</p>
               <p class="hind-siliguri font-semibold text-3xl">
-                ${wordItem.meaning ? wordItem.meaning : ""} /
-                ${wordItem.pronunciation ? wordItem.pronunciation : ""}
-              </p>
+                    ${wordItem.meaning ? `"${wordItem.meaning}"` : `"অর্থ নেই"`} /
+                    ${wordItem.pronunciation ? wordItem.pronunciation : "অর্থ নেই"}
+                </p>
+
               <div class="flex justify-evenly">
-                <i class="fa-solid fa-circle-info"></i>
+                <i class="fa-solid fa-circle-info p-2 hover:bg-slate-200 rounded-sm cursor-pointer"></i>
                 <i
-                  class="fa-solid fa-volume-high"
-                  onclick="speakWord('${
-                  wordItem.word
-                }')"
+                  class="fa-solid fa-volume-high p-2 hover:bg-slate-200 rounded-sm cursor-pointer "
+                  onclick="speakWord('${wordItem.word}')"
                 ></i>
               </div>
             </div>

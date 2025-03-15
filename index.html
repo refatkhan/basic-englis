@@ -42,10 +42,9 @@
   </head>
   <body class="poppins-regular">
     <!-- NAVBAR -->
-    <header class="border-[#C6BDBD] bg-slate-200 py-7">
+    <header  id="navber" class="border-[#C6BDBD] bg-slate-200 py-7 hidden">
       <nav
-        id="navber"
-        class="flex flex-col lg:flex-row justify-between content-center align-center w-11/12 mx-auto"
+        class=" flex flex-col lg:flex-row justify-between content-center align-center w-11/12 mx-auto"
       >
         <div class="">
           <p class="flex justify-center content-center items-center">
@@ -75,7 +74,7 @@
     </header>
     <!-- Hero Section -->
     <main class="w-11/12 mx-auto space-y-40">
-      <section>
+      <section id="hideHero">
         <div
           class="flex justify-between items-center flex-col-reverse lg:flex-row"
         >
@@ -89,7 +88,7 @@
               নিয়ে যাবে অন্য একটি Level এ
             </p>
             <fieldset class="fieldset rounded-box">
-              <input type="email" class="input" placeholder="test" />
+              <input id="userName" type="email" class="input" placeholder="test" />
               <input
                 id="passValue"
                 type="password"
@@ -108,7 +107,7 @@
       </section>
       <!--Learn Vocabularies-->
       <section id="learn">
-        <div class="vocabularies text-center space-y-5">
+        <div class="vocabularies text-center space-y-5 pt-10">
           <h2 class="font-bold text-3xl">
             <span class="text-[#00BCFF]">Let's</span> Learn Vocabularies
           </h2>
@@ -125,12 +124,6 @@
           <div id="hideButton" class="bg-[#F8F8F8] py-16">
             <p>আপনি এখনো কোন Lesson Select করেন ন</p>
             <h3>একটি Lesson Select করুন।</h3>
-          </div>
-
-          <div>
-            <img src="./assets/alert-error.png" alt="">
-            <p>এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
-            <h2 class="hind-siliguri font-medium">নেক্সট Lesson এ যান</h2>
           </div>
         </div>
       </section>
