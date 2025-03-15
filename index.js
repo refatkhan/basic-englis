@@ -1,5 +1,5 @@
-const hideNav = document.getElementById("navber");
-const heroHide = document.getElementById("hideHero");
+// const hideNav = document.getElementById("navber");
+// const heroHide = document.getElementById("hideHero");
 document
   .getElementById("checkpass")
   .addEventListener("click", function (event) {
@@ -71,7 +71,7 @@ function displayLesson(words) {
               <p class="hind-siliguri font-semibold text-3xl">
                     ${wordItem.meaning ? `"${wordItem.meaning}"` : `"অর্থ নেই"`} /
                     ${wordItem.pronunciation ? wordItem.pronunciation : "অর্থ নেই"}
-                </p>
+            </p>
 
               <div class="flex justify-evenly">
                 <i class="fa-solid fa-circle-info p-2 hover:bg-slate-200 rounded-sm cursor-pointer"></i>
