@@ -9,6 +9,12 @@ const hideLoader = ()=>{
   document.getElementById('loader').classList.add('hidden');
   document.getElementById('lesson-details').classList.remove('hidden')
 }
+function removeActiveClass(){
+  const activeBtn = document.getElementsByClassName("activated")
+  for (let btn of activeBtn) {
+    btn.classList.remove('activated')
+  }
+}
 document
   .getElementById("checkpass")
   .addEventListener("click", function (event) {
@@ -34,8 +40,8 @@ function lessonButton(levels) {
   const lessonbtn = document.getElementById("lesson-btn");
   lessonbtn.innerHTML = " ";
   levels.forEach((element) => {
-    const lessonDiv = document.createElement("button");
-    lessonDiv.innerHTML = `<button  class="text-[#422AD5] border border-[#422AD5] px-4 py-3 hover:bg-[#422AD5] hover:text-white"><i class="fa-solid fa-book-open"></i> Lesson - ${element.level_no}
+    const lessonDiv = document.createElement("div");
+    lessonDiv.innerHTML = `<button id="btn-${element.level_no}"  class="text-[#422AD5] border border-[#422AD5] px-4 py-3 hover:bg-[#422AD5] hover:text-white"><i class="fa-solid fa-book-open"></i> Lesson - ${element.level_no}
             </button>
             `;
 
@@ -53,6 +59,10 @@ function fetchLesson(level_no) {
     .then((res) => res.json())
     .then((data) => {
       hideButton.classList.add("hidden");
+      removeActiveClass();
+      const clickedButton = document.getElementById(`btn-${level_no}`)
+      clickedButton.classList.add('activated')
+      
       displayLesson(data.data);
     });
 }
