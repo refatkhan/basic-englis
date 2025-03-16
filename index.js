@@ -1,5 +1,14 @@
 // const hideNav = document.getElementById("navber");
 // const heroHide = document.getElementById("hideHero");
+
+const showLoader = ()=>{
+  document.getElementById('loader').classList.remove('hidden');
+  document.getElementById('lesson-details').classList.add('hidden')
+}
+const hideLoader = ()=>{
+  document.getElementById('loader').classList.add('hidden');
+  document.getElementById('lesson-details').classList.remove('hidden')
+}
 document
   .getElementById("checkpass")
   .addEventListener("click", function (event) {
@@ -38,6 +47,7 @@ function lessonButton(levels) {
 }
 
 function fetchLesson(level_no) {
+  showLoader();
   const hideButton = document.getElementById("hideButton");
   fetch(`https://openapi.programming-hero.com/api/level/${level_no}`)
     .then((res) => res.json())
@@ -85,6 +95,7 @@ function displayLesson(words) {
 
     detailsDiv.appendChild(wordDiv);
   });
+  hideLoader();
 }
 
 // Function to enable pronunciation using text-to-speech
