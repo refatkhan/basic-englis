@@ -40,7 +40,11 @@ document.getElementById("checkpass")
       learnHide.classList.remove('hidden');
       faqHide.classList.remove('hidden')
     }else{
-      alert('enter valid credential')
+      Swal.fire({
+        icon: "error",
+        title: "check password",
+        text: "enter password: 123456",
+      });
     }
   });
   document.getElementById('logOut').addEventListener('click',function(){
