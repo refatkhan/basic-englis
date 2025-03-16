@@ -22,11 +22,19 @@ document.getElementById("checkpass")
     const userPass = document.getElementById("passValue").value;
     const username = document.getElementById("userName").value;
     if(!username){
-      alert("enter username");
+      Swal.fire({
+        icon: "error",
+        title: "Enter Username",
+        text: "Required a username like: test",
+      });
       return;
     }
     if(parseInt(userPass) === 123456 && username){
-      alert('okay')
+      Swal.fire({
+        title: "Login Success",
+        icon: "success",
+        draggable: true
+      });
       hideNav.classList.remove("hidden");
       heroHide.classList.add("hidden");
       learnHide.classList.remove('hidden');
@@ -81,6 +89,7 @@ function fetchLesson(level_no) {
 function displayLesson(words) {
   const detailsDiv = document.getElementById("lesson-details");
   detailsDiv.innerHTML = " ";
+  
   if (words.length === 0) {
     const emptyLesson = document.createElement("div");
     detailsDiv.classList.remove("grid", "grid-cols-3" ,"content-center", "items-center", "overflow-x-hidden" ,"bg-[#F8F8F8]" , "rounded-md")
@@ -92,6 +101,8 @@ function displayLesson(words) {
           </div>
     `;
     detailsDiv.appendChild(emptyLesson);
+  } else{
+    detailsDiv.classList.add("grid", "grid-cols-3" ,"content-center", "items-center", "overflow-x-hidden" ,"bg-[#F8F8F8]" , "rounded-md")
   }
   words.forEach((wordItem) => {
     const wordDiv = document.createElement("div");
